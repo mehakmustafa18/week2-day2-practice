@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notifications</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <div class="header-left">
+      <h1>Notifications</h1>
+      <span class="badge" id="badge">3</span>
+    </div>
+    <button class="mark-all" onclick="markAllRead()">Mark all as read</button>
+  </div>
+
+  <div id="notifications-list"></div>
+</div>
+
+<script>
+  const notifications = [
+    {
+      id: 1,
+      name: "Mark Webber",
+      initials: "MW",
+      color: "av-red",
+      text: "reacted to your recent post",
+      highlight: "My first tournament today!",
+      time: "1m ago",
+      img: "images/1.jpg",
+      unread: true
+    },
+    {
+      id: 2,
+      name: "Angela Gray",
+      initials: "AG",
+      color: "av-blue",
+      text: "followed you",
+      time: "5m ago",
+      img: "images/2.jpg",
+      unread: true
+    },
+    {
+      id: 3,
+      name: "Jacob Thompson",
+      initials: "JT",
+      color: "av-green",
+      text: "has joined your group",
+      link: "Chess Club",
+      time: "1 day ago",
+      img: "images/3.jpg",
+      unread: true
+    },
+    {
+      id: 4,
+      name: "Rizky Hasanuddin",
+      initials: "RH",
+      color: "av-yellow",
+      text: "sent you a private message",
+      time: "5 days ago",
+      message: "Hello, thanks for setting up the Chess Club. I've been a member for a few weeks now and I'm already having lots of fun and improving my game.",
+      img: "images/4.jpg",
+      unread: false
+    },
+    {
+      id: 5,
+      name: "Kimberly Smith",
+      initials: "KS",
+      color: "av-teal",
+      text: "commented on your picture",
+      time: "1 week ago",
+      thumb: "images/8.jpg",
+      img: "images/5.jpg",
+      unread: false
+    },
+    {
+      id: 6,
+      name: "Nathan Peterson",
+      initials: "NP",
+      color: "av-purple",
+      text: "reacted to your recent post",
+      highlight: "5 end-game strategies to increase your win rate",
+      time: "2 weeks ago",
+      img: "images/6.jpg",
+      unread: false
+    },
+    {
+      id: 7,
+      name: "Anna Kim",
+      initials: "AK",
+      color: "av-pink",
+      text: "left the group",
+      link: "Chess Club",
+      time: "2 weeks ago",
+      img: "images/7.jpg",
+      unread: false
+    }
+  ];
+
+  function renderNotifications() {
+    const list = document.getElementById('notifications-list');
+    const unreadCount = notifications.filter(n => n.unread).length;
+    document.getElementById('badge').textContent = unreadCount;
+
+    list.innerHTML = notifications.map(n => `
+      <div class="notif-item ${n.unread ? 'unread' : ''}" onclick="markRead(${n.id})">
+     ${n.img ? `<img class='avatar-img' src="${n.img}" alt="${n.name}">` : `<div class="avatar-placeholder ${n.color}">${n.initials}</div>`}
+        <div class="notif-content">
+          <div class="notif-text">
+            <span class="name">${n.name}</span>
+            ${n.text}
+            ${n.highlight ? `<span class="highlight"> ${n.highlight}</span>` : ''}
+            ${n.link ? `<span class="link"> ${n.link}</span>` : ''}
+            ${n.unread ? '<span class="unread-dot"></span>' : ''}
+          </div>
+          <div class="notif-time">${n.time}</div>
+          ${n.message ? `<div class="message-box">${n.message}</div>` : ''}
+        </div>
+        ${n.thumb ? `<img class="notif-thumb" src="${n.thumb}" alt="Thumbnail">` : ''}
+      </div>
+    `).join('');
+  }
+
+  function markRead(id) {
+    const notif = notifications.find(n => n.id === id);
+    if (notif) { notif.unread = false; renderNotifications(); }
+  }
+
+  function markAllRead() {
+    notifications.forEach(n => n.unread = false);
+    renderNotifications();
+  }
+
+  renderNotifications();
+</script>
+</body>
+</html>

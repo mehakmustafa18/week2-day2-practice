@@ -1,0 +1,200 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 680px;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #1c202b;
+    }
+
+    .badge {
+      background: #1c202b;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      min-width: 28px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .mark-all {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #8590a6;
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: color 0.2s;
+    }
+    .mark-all:hover { color: #1c202b; }
+
+    /* Notification Item */
+    .notif-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+      transition: background 0.2s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .notif-item:hover { background: #f5f6f8; }
+
+    .notif-item.unread { background: #f6f8ff; }
+    .notif-item.unread:hover { background: #eef1fc; }
+
+    /* Avatar */
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .avatar-placeholder {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+    .avatar-img{
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    /* Content */
+    .notif-content { flex: 1; min-width: 0; }
+
+    .notif-text {
+      font-size: 0.9rem;
+      color: #8590a6;
+      line-height: 1.5;
+    }
+
+    .notif-text .name {
+      font-weight: 700;
+      color: #1c202b;
+    }
+
+    .notif-text .highlight {
+      font-weight: 700;
+      color: #1c202b;
+    }
+
+    .notif-text .link {
+      font-weight: 700;
+      color: #0057d9;
+    }
+
+    .unread-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #f65552;
+      border-radius: 50%;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    .notif-time {
+      font-size: 0.8rem;
+      color: #b0b8cc;
+      margin-top: 3px;
+    }
+
+    /* Message box */
+    .message-box {
+      border: 1px solid #e2e5ec;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      font-size: 0.875rem;
+      color: #8590a6;
+      line-height: 1.6;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .notif-item:hover .message-box {
+      background: #eef1fc;
+      border-color: #c8d0e8;
+    }
+
+    /* Picture thumbnail */
+    .notif-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .notif-thumb-placeholder {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #f97316, #ec4899);
+    }
+
+    /* Avatar color variants */
+    .av-red    { background: linear-gradient(135deg, #ef4444, #f97316); }
+    .av-blue   { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+    .av-green  { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .av-yellow { background: linear-gradient(135deg, #f59e0b, #f97316); }
+    .av-purple { background: linear-gradient(135deg, #a855f7, #6366f1); }
+    .av-teal   { background: linear-gradient(135deg, #14b8a6, #3b82f6); }
+    .av-pink   { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+
+    @media (max-width: 480px) {
+      body { padding: 0; align-items: flex-start; }
+      .card { border-radius: 0; box-shadow: none; padding: 1.25rem 1rem; min-height: 100vh; }
+      .notif-item { padding: 12px 10px; gap: 10px; }
+      .avatar, .avatar-placeholder { width: 38px; height: 38px; }
+      .header h1 { font-size: 1.1rem; }
+    }
